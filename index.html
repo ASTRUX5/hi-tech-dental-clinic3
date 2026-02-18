@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi Tech Dental Clinic – Ahmedabad</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royalblue: {
+              DEFAULT: '#1B2B5E',
+              light: '#253D87',
+              dark: '#111C3E',
+            },
+            gold: {
+              DEFAULT: '#C9A84C',
+              light: '#E4C87A',
+              pale: '#F5EDD6',
+            },
+            offwhite: '#F9F7F2',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['Lato', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-family: 'Lato', sans-serif; }
+
+    /* ── Gold gradient helper ── */
+    .gold-gradient { background: linear-gradient(135deg, #C9A84C 0%, #E4C87A 50%, #C9A84C 100%); }
+    .gold-text { background: linear-gradient(135deg, #C9A84C, #F0D98A, #C9A84C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ── Glassmorphism navbar ── */
+    #navbar {
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      background: rgba(17, 28, 62, 0.72);
+      border-bottom: 1px solid rgba(201,168,76,0.18);
+      transition: background 0.4s;
+    }
+    #navbar.scrolled { background: rgba(17, 28, 62, 0.95); }
+
+    /* ── Hero ── */
+    #hero {
+      background: linear-gradient(160deg, rgba(17,28,62,0.88) 0%, rgba(27,43,94,0.78) 60%, rgba(17,28,62,0.92) 100%),
+                  url('https://images.unsplash.com/photo-1588776814546-1ffedaee6a7e?w=1800&q=80') center/cover no-repeat;
+      min-height: 100vh;
+    }
+
+    /* ── Divider wave ── */
+    .wave-divider { line-height: 0; }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ── Service cards ── */
+    .service-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      background: linear-gradient(145deg, #fff 0%, #fdfaf3 100%);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(27,43,94,0.14);
+      border-color: rgba(201,168,76,0.55);
+    }
+    .service-icon-wrap {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, #1B2B5E 0%, #253D87 100%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 8px 24px rgba(27,43,94,0.25);
+      transition: transform 0.3s;
+    }
+    .service-card:hover .service-icon-wrap { transform: scale(1.1) rotate(-4deg); }
+
+    /* ── Why us ── */
+    .stat-card { border-left: 3px solid #C9A84C; }
+
+    /* ── Appointment form ── */
+    .form-input {
+      border: 1.5px solid #d1d5db;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #C9A84C;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.18);
+    }
+
+    /* ── Testimonial cards ── */
+    .review-card { border-top: 3px solid #C9A84C; }
+
+    /* ── Floating action buttons ── */
+    .fab { position: fixed; z-index: 999; bottom: 1.5rem; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform 0.25s, box-shadow 0.25s; }
+    .fab:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    .fab-whatsapp { right: 1.5rem; background: #25D366; color: #fff; }
+    .fab-phone   { right: 1.5rem; bottom: 5.5rem; background: #1B2B5E; color: #C9A84C; }
+
+    /* ── Scroll reveal ── */
+    [data-aos] { will-change: opacity, transform; }
+
+    /* ── Star rating ── */
+    .stars { color: #C9A84C; }
+
+    /* ── Mobile nav toggle ── */
+    #mobile-menu { transition: max-height 0.35s ease, opacity 0.35s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+
+    /* ── Section separator line ── */
+    .gold-line { height: 3px; background: linear-gradient(90deg, transparent, #C9A84C, transparent); border-radius: 2px; }
+
+    /* ── Map iframe wrapper ── */
+    .map-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 1rem; }
+    .map-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+
+<body class="bg-offwhite text-gray-800 font-body overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex flex-col leading-tight">
+        <span class="font-display text-xl font-bold text-white tracking-wide">Hi Tech <span class="gold-text">Dental</span></span>
+        <span class="text-xs text-gold-light tracking-widest uppercase font-body font-light">Clinic · Ahmedabad</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-body text-gray-200 tracking-wide">
+        <li><a href="#services" class="hover:text-gold-light transition">Services</a></li>
+        <li><a href="#why-us"  class="hover:text-gold-light transition">Why Us</a></li>
+        <li><a href="#reviews" class="hover:text-gold-light transition">Reviews</a></li>
+        <li><a href="#contact" class="hover:text-gold-light transition">Contact</a></li>
+        <li>
+          <a href="#appointment"
+             class="gold-gradient text-royalblue-dark font-bold px-5 py-2 rounded-full text-sm shadow hover:shadow-lg transition">
+            Book Appointment
+          </a>
+        </li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden text-white text-2xl focus:outline-none" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden mt-2 px-2 pb-2">
+      <ul class="flex flex-col gap-3 text-sm text-gray-200 font-body">
+        <li><a href="#services"    class="block py-2 px-4 rounded hover:bg-white/10 transition">Services</a></li>
+        <li><a href="#why-us"      class="block py-2 px-4 rounded hover:bg-white/10 transition">Why Us</a></li>
+        <li><a href="#reviews"     class="block py-2 px-4 rounded hover:bg-white/10 transition">Reviews</a></li>
+        <li><a href="#contact"     class="block py-2 px-4 rounded hover:bg-white/10 transition">Contact</a></li>
+        <li>
+          <a href="#appointment"
+             class="block text-center gold-gradient text-royalblue-dark font-bold py-2 px-4 rounded-full">
+            Book Appointment
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════ -->
+  <section id="hero" class="relative flex items-center justify-center text-center px-6">
+    <div class="max-w-3xl mx-auto pt-32 pb-24">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 border border-gold rounded-full"
+           data-aos="fade-down" data-aos-duration="800">
+        <i class="fa-solid fa-star-of-life text-gold text-xs"></i>
+        <span class="text-gold-light text-xs tracking-widest uppercase font-body">Trusted Dental Care Since 2010</span>
+      </div>
+
+      <h1 class="font-display text-5xl md:text-7xl font-bold text-white leading-tight mb-4"
+          data-aos="fade-up" data-aos-duration="900" data-aos-delay="100">
+        Your Smile,<br />
+        <em class="gold-text not-italic">Our Craft.</em>
+      </h1>
+
+      <p class="text-gray-300 text-lg md:text-xl max-w-xl mx-auto mb-10 font-light leading-relaxed"
+         data-aos="fade-up" data-aos-duration="900" data-aos-delay="200">
+        Advanced dentistry delivered with precision, care, and an unwavering commitment to your comfort — right in the heart of Sabarmati, Ahmedabad.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center"
+           data-aos="fade-up" data-aos-duration="900" data-aos-delay="300">
+        <a href="#appointment"
+           class="gold-gradient text-royalblue-dark font-bold px-8 py-4 rounded-full text-base shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+          <i class="fa-solid fa-calendar-check mr-2"></i>Book Appointment
+        </a>
+        <a href="tel:09924445333"
+           class="bg-white/10 border border-white/30 text-white font-bold px-8 py-4 rounded-full text-base backdrop-blur hover:bg-white/20 transition-all duration-300 hover:-translate-y-1">
+          <i class="fa-solid fa-phone mr-2 text-gold"></i>Call Now
+        </a>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="mt-20 grid grid-cols-3 gap-4 border border-white/15 bg-white/8 backdrop-blur rounded-2xl p-6"
+           data-aos="fade-up" data-aos-delay="400">
+        <div>
+          <p class="font-display text-3xl font-bold text-white">15<span class="text-gold">+</span></p>
+          <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest">Years Experience</p>
+        </div>
+        <div class="border-x border-white/15">
+          <p class="font-display text-3xl font-bold text-white">5k<span class="text-gold">+</span></p>
+          <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest">Happy Patients</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl font-bold text-white">4.5<span class="text-gold">★</span></p>
+          <p class="text-gray-400 text-xs mt-1 uppercase tracking-widest">Google Rating</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll arrow -->
+    <a href="#services"
+       class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gold animate-bounce"
+       aria-label="Scroll down">
+      <i class="fa-solid fa-chevron-down text-2xl"></i>
+    </a>
+  </section>
+
+  <!-- Wave -->
+  <div class="wave-divider bg-royalblue">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F9F7F2"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES
+  ════════════════════════════════════════════════ -->
+  <section id="services" class="py-24 px-6 bg-offwhite">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16" data-aos="fade-up">
+        <p class="text-gold uppercase tracking-widest text-sm font-body mb-2">What We Offer</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-royalblue">Our Services</h2>
+        <div class="gold-line w-24 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- Card 1 -->
+        <div class="service-card rounded-2xl p-8 text-center shadow-sm"
+             data-aos="fade-up" data-aos-delay="0">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-tooth text-gold text-2xl"></i>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-royalblue mb-2">General Dentistry</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Comprehensive check-ups, fillings, extractions, and preventive care for the whole family.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card rounded-2xl p-8 text-center shadow-sm"
+             data-aos="fade-up" data-aos-delay="80">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-wand-magic-sparkles text-gold text-2xl"></i>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-royalblue mb-2">Cosmetic Dentistry</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Teeth whitening, veneers, smile makeovers — crafted to give you natural, radiant results.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card rounded-2xl p-8 text-center shadow-sm"
+             data-aos="fade-up" data-aos-delay="160">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-syringe text-gold text-2xl"></i>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-royalblue mb-2">Root Canal Treatment</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Modern, nearly pain-free root canal therapy using advanced rotary systems and apex locators.</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card rounded-2xl p-8 text-center shadow-sm"
+             data-aos="fade-up" data-aos-delay="240">
+          <div class="service-icon-wrap">
+            <i class="fa-solid fa-user-doctor text-gold text-2xl"></i>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-royalblue mb-2">Orthodontics & Implants</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Braces, clear aligners, and dental implants designed to restore function and confidence.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       WHY US
+  ════════════════════════════════════════════════ -->
+  <section id="why-us" class="py-24 px-6 bg-royalblue relative overflow-hidden">
+
+    <!-- Background texture circles -->
+    <div class="absolute top-[-5rem] right-[-5rem] w-96 h-96 rounded-full bg-royalblue-light opacity-30 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-[-5rem] left-[-5rem] w-80 h-80 rounded-full bg-royalblue-light opacity-30 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+
+      <div class="text-center mb-16" data-aos="fade-up">
+        <p class="text-gold uppercase tracking-widest text-sm mb-2">Our Promise</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Why Hi Tech Dental?</h2>
+        <div class="gold-line w-24 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-right" data-aos-delay="0">
+          <i class="fa-solid fa-microscope text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">State-of-the-Art Equipment</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">From digital X-rays to rotary endodontics — our technology ensures accuracy, safety, and comfort.</p>
+        </div>
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-up" data-aos-delay="80">
+          <i class="fa-solid fa-shield-halved text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">Stringent Sterilisation</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Every instrument is autoclaved and every surface sanitised — your health is never a compromise.</p>
+        </div>
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-left" data-aos-delay="160">
+          <i class="fa-solid fa-hand-holding-heart text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">Gentle, Patient-First Care</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Patients travel from across Gujarat for our calm, empathetic approach and outstanding results.</p>
+        </div>
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-right" data-aos-delay="240">
+          <i class="fa-solid fa-clock text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">Convenient Hours</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Open Monday–Saturday, 10 AM–1 PM and 5–9 PM. Evening slots available for working professionals.</p>
+        </div>
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-up" data-aos-delay="320">
+          <i class="fa-solid fa-location-dot text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">Easily Accessible Location</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">Centrally located at 24 Carat Complex, Sabarmati — easy to find, with ample nearby parking.</p>
+        </div>
+
+        <div class="stat-card bg-white/5 backdrop-blur rounded-2xl p-8" data-aos="fade-left" data-aos-delay="400">
+          <i class="fa-solid fa-indian-rupee-sign text-gold text-3xl mb-4"></i>
+          <h3 class="font-display text-xl font-semibold text-white mb-2">Transparent Pricing</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">No hidden charges. We explain every step and cost clearly, so you can make informed decisions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave (inverse) -->
+  <div class="wave-divider bg-royalblue">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,0 1080,80 1440,40 L1440,0 L0,0 Z" fill="#F9F7F2"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       APPOINTMENT FORM
+  ════════════════════════════════════════════════ -->
+  <section id="appointment" class="py-24 px-6 bg-offwhite">
+    <div class="max-w-2xl mx-auto">
+
+      <div class="text-center mb-12" data-aos="fade-up">
+        <p class="text-gold uppercase tracking-widest text-sm mb-2">Ready to Visit?</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-royalblue">Book an Appointment</h2>
+        <div class="gold-line w-24 mx-auto mt-4"></div>
+        <p class="text-gray-500 mt-4 text-sm">Fill in the form below and we'll receive your enquiry directly on WhatsApp.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-gold/20" data-aos="fade-up" data-aos-delay="100">
+
+        <form id="appointmentForm" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-royalblue font-bold mb-2">
+                <i class="fa-solid fa-user mr-1 text-gold"></i> Full Name
+              </label>
+              <input id="f-name" type="text" placeholder="e.g. Ramesh Patel"
+                     class="form-input w-full rounded-xl px-4 py-3 text-sm bg-offwhite" required />
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-widest text-royalblue font-bold mb-2">
+                <i class="fa-solid fa-cake-candles mr-1 text-gold"></i> Age
+              </label>
+              <input id="f-age" type="number" placeholder="e.g. 32" min="1" max="120"
+                     class="form-input w-full rounded-xl px-4 py-3 text-sm bg-offwhite" required />
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-xs uppercase tracking-widest text-royalblue font-bold mb-2">
+                <i class="fa-solid fa-phone mr-1 text-gold"></i> Phone Number
+              </label>
+              <input id="f-phone" type="tel" placeholder="e.g. 9876543210"
+                     class="form-input w-full rounded-xl px-4 py-3 text-sm bg-offwhite" required />
+            </div>
+
+          </div>
+
+          <div class="mb-8">
+            <label class="block text-xs uppercase tracking-widest text-royalblue font-bold mb-2">
+              <i class="fa-solid fa-comment-medical mr-1 text-gold"></i> Describe Your Problem
+            </label>
+            <textarea id="f-problem" rows="4" placeholder="Please briefly describe your dental concern..."
+                      class="form-input w-full rounded-xl px-4 py-3 text-sm bg-offwhite resize-none" required></textarea>
+          </div>
+
+          <p id="form-error" class="text-red-500 text-sm mb-4 hidden">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> Please fill in all fields before submitting.
+          </p>
+
+          <button type="submit"
+                  class="w-full gold-gradient text-royalblue-dark font-bold py-4 rounded-2xl text-base shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+            <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Send via WhatsApp
+          </button>
+
+          <p class="text-center text-gray-400 text-xs mt-4">
+            <i class="fa-solid fa-lock mr-1"></i>Your information is shared only with the clinic via WhatsApp.
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       REVIEWS
+  ════════════════════════════════════════════════ -->
+  <section id="reviews" class="py-24 px-6 bg-gold-pale">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16" data-aos="fade-up">
+        <p class="text-gold uppercase tracking-widest text-sm mb-2">What Our Patients Say</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-royalblue">Patient Reviews</h2>
+        <div class="gold-line w-24 mx-auto mt-4"></div>
+
+        <!-- Aggregate -->
+        <div class="inline-flex items-center gap-3 mt-6 px-6 py-3 bg-white rounded-2xl shadow-sm">
+          <span class="font-display text-4xl font-bold text-royalblue">4.5</span>
+          <div>
+            <div class="stars text-lg"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star-half-stroke"></i></div>
+            <p class="text-gray-400 text-xs">12 reviews on Google</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="review-card bg-white rounded-2xl p-8 shadow-sm" data-aos="fade-up" data-aos-delay="0">
+          <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-gray-600 text-sm italic leading-relaxed mb-6">"Best doctor with a very polite nature. We came all the way from Bhuj for treatment. Our experience for root canal and teeth infection recovery was excellent."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-royalblue flex items-center justify-center text-white font-bold text-sm">A</div>
+            <div>
+              <p class="font-semibold text-royalblue text-sm">Amit Anakiya</p>
+              <p class="text-gray-400 text-xs">Local Guide · 6 months ago</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card bg-white rounded-2xl p-8 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+          <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-gray-600 text-sm italic leading-relaxed mb-6">"A great pleasure to get my treatment done here. I truly appreciate the patience, friendly nature, and excellent skills. Equipment is very well sterilised and staff is helpful and caring."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-royalblue flex items-center justify-center text-white font-bold text-sm">J</div>
+            <div>
+              <p class="font-semibold text-royalblue text-sm">Jithesh V K</p>
+              <p class="text-gray-400 text-xs">8 years ago</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card bg-white rounded-2xl p-8 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+          <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="text-gray-600 text-sm italic leading-relaxed mb-6">"It's a very nice clinic with sophisticated tools. The doctor is a genius — highly skilled and truly dedicated to every patient's well-being."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-royalblue flex items-center justify-center text-white font-bold text-sm">S</div>
+            <div>
+              <p class="font-semibold text-royalblue text-sm">Sneha Parmar</p>
+              <p class="text-gray-400 text-xs">7 years ago</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="text-center mt-10" data-aos="fade-up">
+        <a href="https://maps.app.goo.gl/JxkCzhyX2jmqw9jR9" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 text-royalblue font-bold border-b-2 border-gold hover:text-gold transition text-sm">
+          See all reviews on Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT & MAP
+  ════════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 px-6 bg-offwhite">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-16" data-aos="fade-up">
+        <p class="text-gold uppercase tracking-widest text-sm mb-2">Find Us</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-royalblue">Visit the Clinic</h2>
+        <div class="gold-line w-24 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Info -->
+        <div data-aos="fade-right">
+
+          <div class="flex items-start gap-4 mb-8">
+            <div class="w-12 h-12 rounded-full bg-royalblue flex-shrink-0 flex items-center justify-center">
+              <i class="fa-solid fa-location-dot text-gold"></i>
+            </div>
+            <div>
+              <p class="font-display text-lg font-semibold text-royalblue mb-1">Address</p>
+              <p class="text-gray-600 text-sm leading-relaxed">2nd Floor, 24 Carat Complex,<br />Abu Street Society, Sabarmati,<br />Ahmedabad, Gujarat – 380005</p>
+              <a href="https://maps.app.goo.gl/JxkCzhyX2jmqw9jR9" target="_blank" rel="noopener"
+                 class="text-gold text-xs font-bold mt-1 inline-flex items-center gap-1 hover:underline">
+                Get Directions <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 mb-8">
+            <div class="w-12 h-12 rounded-full bg-royalblue flex-shrink-0 flex items-center justify-center">
+              <i class="fa-solid fa-phone text-gold"></i>
+            </div>
+            <div>
+              <p class="font-display text-lg font-semibold text-royalblue mb-1">Phone</p>
+              <a href="tel:09924445333" class="text-gray-600 text-sm hover:text-gold transition">099244 45333</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 mb-8">
+            <div class="w-12 h-12 rounded-full bg-royalblue flex-shrink-0 flex items-center justify-center">
+              <i class="fa-solid fa-clock text-gold"></i>
+            </div>
+            <div>
+              <p class="font-display text-lg font-semibold text-royalblue mb-2">Clinic Hours</p>
+              <table class="text-sm text-gray-600 w-full">
+                <tbody>
+                  <tr><td class="pr-6 py-0.5 font-medium">Monday – Saturday</td><td>10:00 AM – 1:00 PM &amp; 5:00 – 9:00 PM</td></tr>
+                  <tr><td class="py-0.5 font-medium text-red-400">Sunday</td><td class="text-red-400">Closed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Social row -->
+          <div class="flex items-center gap-4 mt-6">
+            <a href="https://wa.me/919924445333" target="_blank" rel="noopener"
+               class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-bold px-5 py-2.5 rounded-full transition">
+              <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Us
+            </a>
+            <a href="tel:09924445333"
+               class="flex items-center gap-2 bg-royalblue hover:bg-royalblue-light text-white text-sm font-bold px-5 py-2.5 rounded-full transition">
+              <i class="fa-solid fa-phone text-gold text-sm"></i> Call Now
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Map -->
+        <div data-aos="fade-left">
+          <div class="map-wrapper shadow-2xl">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.6943617!2d72.5681!3d23.0703!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9b7deb60e55b%3A0x9a3b0dea9e0dc5e0!2sHi%20Tech%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              title="Hi Tech Dental Clinic Location">
+            </iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="bg-royalblue-dark text-gray-400 py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display text-2xl font-bold text-white">Hi Tech <span class="gold-text">Dental</span> Clinic</p>
+          <p class="text-xs mt-1 tracking-widest uppercase">હી ટેક ડેન્ટલ ક્લિનિક · Sabarmati, Ahmedabad</p>
+        </div>
+        <div class="flex gap-6 text-sm">
+          <a href="#services"     class="hover:text-gold transition">Services</a>
+          <a href="#appointment"  class="hover:text-gold transition">Book</a>
+          <a href="#reviews"      class="hover:text-gold transition">Reviews</a>
+          <a href="#contact"      class="hover:text-gold transition">Contact</a>
+        </div>
+      </div>
+      <div class="gold-line mt-8 mb-6 opacity-30"></div>
+      <p class="text-center text-xs text-gray-500">
+        &copy; <span id="year"></span> Hi Tech Dental Clinic. All rights reserved.
+        &nbsp;|&nbsp; 2nd Floor, 24 Carat Complex, Sabarmati, Ahmedabad 380005.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       FLOATING ACTION BUTTONS
+  ════════════════════════════════════════════════ -->
+  <!-- WhatsApp -->
+  <a href="https://wa.me/919924445333" target="_blank" rel="noopener"
+     class="fab fab-whatsapp" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Call Now -->
+  <a href="tel:09924445333" class="fab fab-phone" aria-label="Call Now">
+    <i class="fa-solid fa-phone"></i>
+  </a>
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════ -->
+  <script>
+    // ── AOS init ──
+    AOS.init({ once: true, duration: 700, easing: 'ease-out-cubic' });
+
+    // ── Year ──
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Navbar scroll ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Mobile menu toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+      const icon = hamburger.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    // ── Close mobile menu on link click ──
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        const icon = hamburger.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
+      });
+    });
+
+    // ── WhatsApp Appointment Form ──
+    document.getElementById('appointmentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('f-name').value.trim();
+      const age     = document.getElementById('f-age').value.trim();
+      const phone   = document.getElementById('f-phone').value.trim();
+      const problem = document.getElementById('f-problem').value.trim();
+      const errEl   = document.getElementById('form-error');
+
+      if (!name || !age || !phone || !problem) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+
+      const message =
+`🦷 *New Patient Inquiry*
+---------------------
+*Name:* ${name}
+*Age:* ${age}
+*Phone:* ${phone}
+*Issue:* ${problem}`;
+
+      const encoded = encodeURIComponent(message);
+      window.open(`https://wa.me/919924445333?text=${encoded}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>
